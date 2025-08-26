@@ -1,0 +1,53 @@
+{
+  "name": "Período de Carmi",
+  "short_name": "Carmi Period",
+  "description": "Kuromi-themed period tracker app for Carmi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8e7f3",
+  "theme_color": "#d946ef",
+  "orientation": "portrait",
+  "scope": "./",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "images/kuromi-happy.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/kuromi-love.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "medical"],
+  "shortcuts": [
+    {
+      "name": "Calendario",
+      "short_name": "Calendar",
+      "description": "Ver calendario de períodos",
+      "url": "./index.html#calendar",
+      "icons": [
+        {
+          "src": "images/kuromi-happy.jpg",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Síntomas",
+      "short_name": "Symptoms",
+      "description": "Registrar síntomas",
+      "url": "./index.html#symptoms",
+      "icons": [
+        {
+          "src": "images/melody-cute.jpg",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

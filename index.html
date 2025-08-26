@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Período de Carmi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#d946ef">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Período de Carmi">
+    <link rel="apple-touch-icon" href="images/kuromi-happy.jpg">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="images/kuromi-happy.png.jpg.jpg" alt="Kuromi" class="kuromi-logo" onerror="this.style.display='none'">
+                <h1 class="kuromi-title">
+                    <span class="title-word periodo">Período</span>
+                    <span class="title-word de">de</span>
+                    <span class="title-word carmi">Carmi</span>
+                    <div class="title-hearts">💜🖤💜</div>
+                </h1>
+                <img src="images/melody-cute.jpg.jpg" alt="My Melody" class="kuromi-heart" onerror="this.style.display='none'">
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="calendar">
+                    <i class="fas fa-calendar-alt"></i>
+                    Calendario
+                </button>
+                <button class="tab-btn" data-tab="symptoms">
+                    <i class="fas fa-notes-medical"></i>
+                    Síntomas
+                </button>
+                <button class="tab-btn" data-tab="stats">
+                    <i class="fas fa-chart-line"></i>
+                    Estadísticas
+                </button>
+            </nav>
+        </header>
+
+        <!-- Initial Setup Modal -->
+        <div class="modal setup-modal" id="setupModal">
+            <div class="modal-content setup-content">
+                <div class="modal-header setup-header">
+                    <img src="images/kuromi-happy.png.jpg" alt="Kuromi Welcome" class="setup-kuromi" onerror="this.style.display='none'">
+                    <h3>¡Hola! Configuremos tu calendario 💜</h3>
+                </div>
+                <div class="modal-body setup-body">
+                    <div class="setup-step">
+                        <img src="images/kuromi-devil.png.jpg" alt="Kuromi Question" class="step-kuromi" onerror="this.style.display='none'">
+                        <h4>¿Cuándo fue tu último período?</h4>
+                        <input type="date" id="lastPeriodDate" class="setup-input">
+                    </div>
+                    
+                    <div class="setup-step">
+                        <img src="images/kuromi-sitting.png.jpg" alt="Kuromi Calendar" class="step-kuromi" onerror="this.style.display='none'">
+                        <h4>¿Cuántos días dura tu ciclo normalmente?</h4>
+                        <div class="cycle-options">
+                            <button class="cycle-btn" data-cycle="26">26 días</button>
+                            <button class="cycle-btn" data-cycle="28">28 días</button>
+                            <button class="cycle-btn" data-cycle="30">30 días</button>
+                            <button class="cycle-btn" data-cycle="32">32 días</button>
+                        </div>
+                        <input type="number" id="customCycle" placeholder="Otro (días)" min="20" max="40" class="setup-input">
+                    </div>
+                    
+                    <div class="setup-step">
+                        <img src="images/kuromi-happy.png.jpg" alt="Kuromi Period" class="step-kuromi" onerror="this.style.display='none'">
+                        <h4>¿Cuántos días dura tu período?</h4>
+                        <div class="period-options">
+                            <button class="period-btn" data-period="3">3 días</button>
+                            <button class="period-btn" data-period="4">4 días</button>
+                            <button class="period-btn" data-period="5">5 días</button>
+                            <button class="period-btn" data-period="6">6 días</button>
+                            <button class="period-btn" data-period="7">7 días</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-actions">
+                        <div class="melody-emoji">🌸</div>
+                        <button class="setup-complete-btn" id="completeSetup">
+                            ¡Empezar a usar mi calendario! 💜
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div class="tab-content active" id="calendar">
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button class="nav-btn" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h2 id="currentMonth"></h2>
+                    <button class="nav-btn" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color period"></div>
+                        <span>Período</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color fertile"></div>
+                        <span>Días fértiles</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color ovulation"></div>
+                        <span>Ovulación</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color predicted"></div>
+                        <span>Predicción</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="cycle-info">
+                    <img src="images/kuromi-devil.jpg.jpg" alt="Kuromi" class="kuromi-setup" onerror="this.style.display='none'">
+                    <h3>Información del Ciclo</h3>
+                    <div class="info-item">
+                        <span>Próximo período:</span>
+                        <span id="nextPeriod">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Días hasta el período:</span>
+                        <span id="daysUntilPeriod">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Duración promedio del ciclo:</span>
+                        <span id="avgCycleLength">28 días</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <img src="images/kuromi-sitting.jpg.jpg" alt="Kuromi" class="kuromi-action" onerror="this.style.display='none'">
+                    <h3>Acciones Rápidas</h3>
+                    <button class="action-btn period-btn" id="markPeriodBtn">
+                        <i class="fas fa-tint"></i>
+                        Marcar Período
+                    </button>
+                    <button class="action-btn symptoms-btn" id="addSymptomsBtn">
+                        <i class="fas fa-plus"></i>
+                        Agregar Síntomas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms Tab -->
+        <div class="tab-content" id="symptoms">
+            <div class="symptoms-section">
+                <img src="images/melody-cute.png.jpg" alt="My Melody Symptoms" class="symptoms-kuromi" onerror="this.style.display='none'">
+                <h3>Síntomas de Hoy</h3>
+                <div class="date-selector">
+                    <input type="date" id="symptomDate" />
+                </div>
+
+                <div class="symptoms-grid">
+                    <div class="symptom-category">
+                        <h4>Estado de Ánimo</h4>
+                        <div class="symptom-options">
+                            <button class="symptom-btn" data-symptom="happy">😊 Feliz</button>
+                            <button class="symptom-btn" data-symptom="sad">😢 Triste</button>
+                            <button class="symptom-btn" data-symptom="angry">😠 Enojada</button>
+                            <button class="symptom-btn" data-symptom="anxious">😰 Ansiosa</button>
+                            <button class="symptom-btn" data-symptom="calm">😌 Tranquila</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-category">
+                        <h4>Síntomas Físicos</h4>
+                        <div class="symptom-options">
+                            <button class="symptom-btn" data-symptom="cramps">🤕 Cólicos</button>
+                            <button class="symptom-btn" data-symptom="headache">🤯 Dolor de cabeza</button>
+                            <button class="symptom-btn" data-symptom="bloating">🤰 Hinchazón</button>
+                            <button class="symptom-btn" data-symptom="fatigue">😴 Fatiga</button>
+                            <button class="symptom-btn" data-symptom="backpain">🦴 Dolor de espalda</button>
+                        </div>
+                    </div>
+
+                    <div class="symptom-category">
+                        <h4>Flujo</h4>
+                        <div class="symptom-options">
+                            <button class="symptom-btn" data-symptom="light">💧 Ligero</button>
+                            <button class="symptom-btn" data-symptom="medium">💧💧 Medio</button>
+                            <button class="symptom-btn" data-symptom="heavy">💧💧💧 Abundante</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notes-section">
+                    <h4>Notas Adicionales</h4>
+                    <textarea id="dailyNotes" placeholder="Escribe cualquier nota adicional sobre tu día..."></textarea>
+                    <button class="save-btn" id="saveSymptoms">
+                        <i class="fas fa-save"></i>
+                        Guardar Síntomas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="tab-content" id="stats">
+            <div class="stats-section">
+                <img src="images/kuromi-happy.png.jpg" alt="Kuromi Stats" class="stats-kuromi" onerror="this.style.display='none'">
+                <h3>Estadísticas del Ciclo</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Duración Promedio del Ciclo</h4>
+                        <div class="stat-value" id="avgCycleStat">28 días</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>Duración Promedio del Período</h4>
+                        <div class="stat-value" id="avgPeriodStat">5 días</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>Último Período</h4>
+                        <div class="stat-value" id="lastPeriodStat">--</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>Próximo Período Estimado</h4>
+                        <div class="stat-value" id="nextPeriodStat">--</div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h4>Historial de Ciclos</h4>
+                    <div class="chart-placeholder">
+                        <p>📊 Aquí aparecerá tu historial de ciclos cuando tengas más datos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Period Marking -->
+    <div class="modal" id="periodModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Marcar Período</h3>
+                <button class="close-btn" id="closePeriodModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>¿Quieres marcar el período para esta fecha?</p>
+                <div class="selected-date" id="selectedDate"></div>
+                <div class="modal-actions">
+                    <button class="cancel-btn" id="cancelPeriod">Cancelar</button>
+                    <button class="confirm-btn" id="confirmPeriod">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
